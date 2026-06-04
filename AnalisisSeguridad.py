@@ -2,6 +2,7 @@ from Modulos.AnalisisSPF import analizar_spf
 from Modulos.AnalisisDMARC import analizar_dmarc
 from Modulos.AnalisisDKIM import analizar_dkim
 from Modulos.AnalisisMX import analizar_mx
+from Modulos.AnalisisSTARTTLS import analizar_starttls
 
 print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
@@ -69,3 +70,18 @@ if mx:
         print(f"Servidor: {servidor['servidor']}\n")
 else:
     print("No se encontraron registros MX")
+
+
+
+# STARTTLS
+print("\n[ --- STARTTLS --- ]")
+
+tls, servidor = analizar_starttls(dominio)
+
+if tls:
+    print(f"Servidor principal: {servidor}")
+    print("El servidor soporta STARTTLS")
+else:
+    if servidor:
+        print(f"Servidor principal: {servidor}")
+    print("El servidor NO soporta STARTTLS")
