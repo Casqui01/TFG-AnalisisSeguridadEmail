@@ -21,6 +21,5 @@ spf = analizar_spf(dominio)
 if spf:
     print("SPF encontrado:")
     print(spf)
-    puntuacion += 1
 else:
     print("No se encontró SPF")
