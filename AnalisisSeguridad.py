@@ -1,6 +1,7 @@
 from Modulos.AnalisisSPF import analizar_spf
 from Modulos.AnalisisDMARC import analizar_dmarc
 from Modulos.AnalisisDKIM import analizar_dkim
+from Modulos.AnalisisMX import analizar_mx
 
 print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
@@ -53,3 +54,18 @@ if dkim:
         print(f"Registro: {key['registro']}\n")
 else:
     print("No se encontraron registros DKIM (o no son públicos)")
+
+
+
+# MX
+print("\n[ --- MX --- ]")
+
+mx = analizar_mx(dominio)
+
+if mx:
+    print("Registros MX encontrados:")
+    for servidor in mx:
+        print(f"Prioridad: {servidor['prioridad']}")
+        print(f"Servidor: {servidor['servidor']}\n")
+else:
+    print("No se encontraron registros MX")
