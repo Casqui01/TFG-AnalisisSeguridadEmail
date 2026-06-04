@@ -4,6 +4,8 @@ from Modulos.AnalisisDKIM import analizar_dkim
 from Modulos.AnalisisMX import analizar_mx
 from Modulos.AnalisisSTARTTLS import analizar_starttls
 
+puntuacion = 0
+
 print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
 print("=====================================\n")
@@ -25,6 +27,7 @@ spf = analizar_spf(dominio)
 if spf:
     print("SPF encontrado:")
     print(spf)
+    puntuacion += 1
 else:
     print("No se encontró SPF")
 
@@ -38,6 +41,7 @@ dmarc = analizar_dmarc(dominio)
 if dmarc:
     print("DMARC encontrado:")
     print(dmarc)
+    puntuacion += 1
 else:
     print("No se encontró DMARC")
 
@@ -53,6 +57,7 @@ if dkim:
     for key in dkim:
         print(f"Selector: {key['selector']}")
         print(f"Registro: {key['registro']}\n")
+    puntuacion += 1
 else:
     print("No se encontraron registros DKIM (o no son públicos)")
 
@@ -68,6 +73,7 @@ if mx:
     for servidor in mx:
         print(f"Prioridad: {servidor['prioridad']}")
         print(f"Servidor: {servidor['servidor']}\n")
+    puntuacion += 1
 else:
     print("No se encontraron registros MX")
 
@@ -81,7 +87,32 @@ tls, servidor = analizar_starttls(dominio)
 if tls:
     print(f"Servidor principal: {servidor}")
     print("El servidor soporta STARTTLS")
+    puntuacion += 1
 else:
     if servidor:
         print(f"Servidor principal: {servidor}")
     print("El servidor NO soporta STARTTLS")
+
+
+
+# PUNTUACIÓN FINAL
+print("\n=======================")
+print("=== RESULTADO FINAL ===")
+print("=======================\n")
+
+print(f"Puntuación: {puntuacion}/5")
+
+match puntuacion:
+    case 5:
+        print("-- Excelente: El dominio tiene una configuración de seguridad email completa.")
+    case 4:
+        print("-- Muy bueno: El dominio tiene la mayoría de las medidas de seguridad implementadas.")
+    case 3:
+        print("-- Regular: El dominio tiene algunas medidas de seguridad implementadas.")
+    case 2:
+        print("-- Bajo: El dominio necesita mejorar su configuración de seguridad email.")
+    case 1 | 0:
+        print("-- Crítico: El dominio tiene graves problemas de seguridad email.")
+    case _:
+        print("-- ERROR")
+print("\n")
