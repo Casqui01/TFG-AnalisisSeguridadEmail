@@ -1,5 +1,6 @@
 from Modulos.AnalisisSPF import analizar_spf
 from Modulos.AnalisisDMARC import analizar_dmarc
+from Modulos.AnalisisDKIM import analizar_dkim
 
 print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
@@ -37,3 +38,18 @@ if dmarc:
     print(dmarc)
 else:
     print("No se encontró DMARC")
+
+
+
+# DKIM
+print("\n[ --- DKIM --- ]")
+
+dkim = analizar_dkim(dominio)
+
+if dkim:
+    print("Registros DKIM encontrados:")
+    for key in dkim:
+        print(f"Selector: {key['selector']}")
+        print(f"Registro: {key['registro']}\n")
+else:
+    print("No se encontraron registros DKIM (o no son públicos)")
