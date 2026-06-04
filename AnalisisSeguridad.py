@@ -1,4 +1,5 @@
 from Modulos.AnalisisSPF import analizar_spf
+from Modulos.AnalisisDMARC import analizar_dmarc
 
 print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
@@ -23,3 +24,16 @@ if spf:
     print(spf)
 else:
     print("No se encontró SPF")
+
+
+
+# DMARC
+print("\n[ --- DMARC --- ]")
+
+dmarc = analizar_dmarc(dominio)
+
+if dmarc:
+    print("DMARC encontrado:")
+    print(dmarc)
+else:
+    print("No se encontró DMARC")
