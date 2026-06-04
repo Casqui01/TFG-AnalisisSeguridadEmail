@@ -3,6 +3,7 @@ from Modulos.AnalisisDMARC import analizar_dmarc
 from Modulos.AnalisisDKIM import analizar_dkim
 from Modulos.AnalisisMX import analizar_mx
 from Modulos.AnalisisSTARTTLS import analizar_starttls
+from Modulos.GeneradorPDF import generar_pdf
 
 puntuacion = 0
 
@@ -102,17 +103,33 @@ print("=======================\n")
 
 print(f"Puntuación: {puntuacion}/5")
 
+clasificacion = ""
+
 match puntuacion:
     case 5:
         print("-- Excelente: El dominio tiene una configuración de seguridad email completa.")
+        clasificacion = "Excelente"
     case 4:
         print("-- Muy bueno: El dominio tiene la mayoría de las medidas de seguridad implementadas.")
+        clasificacion = "Muy bueno"
     case 3:
         print("-- Regular: El dominio tiene algunas medidas de seguridad implementadas.")
+        clasificacion = "Regular"
     case 2:
         print("-- Bajo: El dominio necesita mejorar su configuración de seguridad email.")
+        clasificacion = "Bajo"
     case 1 | 0:
         print("-- Crítico: El dominio tiene graves problemas de seguridad email.")
+        clasificacion = "Crítico"
     case _:
         print("-- ERROR")
 print("\n")
+
+
+
+# EXPORTAR RESULTADOS
+exportar = input("¿Desea exportar el informe a PDF? (s/n): ").lower()
+
+if exportar == "s":
+    generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
+    print(f"Informe generado: Informe_{dominio}.pdf")
