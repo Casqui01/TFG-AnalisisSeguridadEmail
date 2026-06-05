@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak)
 from reportlab.lib import colors
@@ -5,8 +6,11 @@ from reportlab.lib.styles import getSampleStyleSheet
 
 def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
 
+    # Crear carpeta Informes si no existe
+    os.makedirs("Informes", exist_ok=True)
+
     # Crear PDF
-    pdf = SimpleDocTemplate(f"Informe_{dominio}.pdf")
+    pdf = SimpleDocTemplate(f"Informes/Informe_{dominio}.pdf")
 
     # Estilos
     estilos = getSampleStyleSheet()

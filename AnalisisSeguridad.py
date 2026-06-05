@@ -4,6 +4,7 @@ from Modulos.AnalisisDKIM import analizar_dkim
 from Modulos.AnalisisMX import analizar_mx
 from Modulos.AnalisisSTARTTLS import analizar_starttls
 from Modulos.GeneradorPDF import generar_pdf
+from Modulos.GeneradorCSV import generar_csv
 
 puntuacion = 0
 
@@ -128,8 +129,21 @@ print("\n")
 
 
 # EXPORTAR RESULTADOS
-exportar = input("¿Desea exportar el informe a PDF? (s/n): ").lower()
+print("Elija el formato de exportación:")
+print("1. PDF")
+print("2. CSV")
+print("3. Ambos")
+print("4. No exportar")
 
-if exportar == "s":
+opcion = input("Seleccione una opción: ")
+
+if opcion == "1":
     generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
     print(f"Informe generado: Informe_{dominio}.pdf")
+elif opcion == "2":
+    generar_csv(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
+    print("Resultados exportados a historico_analisis.csv")
+elif opcion == "3":
+    generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
+    generar_csv(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
+    print("Resultados exportados")
