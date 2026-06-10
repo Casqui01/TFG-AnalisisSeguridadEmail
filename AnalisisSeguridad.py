@@ -5,6 +5,7 @@ from Modulos.AnalisisMX import analizar_mx
 from Modulos.AnalisisSTARTTLS import analizar_starttls
 from Modulos.GeneradorPDF import generar_pdf
 from Modulos.GeneradorCSV import generar_csv
+from Modulos.InterpretacionRegistros import interpretar_spf, interpretar_dmarc, interpretar_dkim
 
 puntuacion = 0
 
@@ -29,6 +30,10 @@ spf = analizar_spf(dominio)
 if spf:
     print("SPF encontrado:")
     print(spf)
+    print("\nInterpretación:")
+    interpretaciones_spf = interpretar_spf(spf)
+    for interpretacion in interpretaciones_spf:
+        print(f"  • {interpretacion}")
     puntuacion += 1
 else:
     print("No se encontró SPF")
@@ -43,6 +48,10 @@ dmarc = analizar_dmarc(dominio)
 if dmarc:
     print("DMARC encontrado:")
     print(dmarc)
+    print("\nInterpretación:")
+    interpretaciones_dmarc = interpretar_dmarc(dmarc)
+    for interpretacion in interpretaciones_dmarc:
+        print(f"  • {interpretacion}")
     puntuacion += 1
 else:
     print("No se encontró DMARC")
@@ -58,10 +67,15 @@ if dkim:
     print("Registros DKIM encontrados:")
     for key in dkim:
         print(f"Selector: {key['selector']}")
-        print(f"Registro: {key['registro']}\n")
+        print(f"Registro: {key['registro']}")
+        print("\nInterpretación:")
+        interpretaciones_dkim = interpretar_dkim(key['registro'])
+        for interpretacion in interpretaciones_dkim:
+            print(f"  • {interpretacion}")
+        print()
     puntuacion += 1
 else:
-    print("No se encontraron registros DKIM (o no son públicos)")
+    print("No se encontraron registros DKIM utilizando los selectores evaluados.")
 
 
 

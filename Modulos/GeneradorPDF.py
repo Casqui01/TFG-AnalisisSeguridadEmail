@@ -1,8 +1,9 @@
 import os
 from datetime import datetime
-from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak)
+from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, ListFlowable, ListItem)
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
+from Modulos.InterpretacionRegistros import (interpretar_spf, interpretar_dmarc, interpretar_dkim)
 
 def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
 
@@ -151,6 +152,25 @@ def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
             )
         )
 
+        elementos.append(
+            Paragraph(
+                "<b>Interpretación del registro:</b>",
+                estilos["Heading3"]
+            )
+        )
+
+        lista = ListFlowable(
+            [
+                ListItem(
+                    Paragraph(explicacion, estilos["Normal"])
+                )
+                for explicacion in interpretar_spf(spf)
+            ],
+            bulletType='bullet'
+        )
+
+        elementos.append(lista)
+
         elementos.append(Spacer(1, 10))
 
     # ---------------- DMARC ----------------
@@ -179,6 +199,25 @@ def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
                 estilos["Normal"]
             )
         )
+
+        elementos.append(
+            Paragraph(
+                "<b>Interpretación del registro:</b>",
+                estilos["Heading3"]
+            )
+        )
+
+        lista = ListFlowable(
+            [
+                ListItem(
+                    Paragraph(explicacion, estilos["Normal"])
+                )
+                for explicacion in interpretar_dmarc(dmarc)
+            ],
+            bulletType='bullet'
+        )
+
+        elementos.append(lista)
 
         elementos.append(Spacer(1, 10))
 
@@ -218,7 +257,26 @@ def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
                 )
             )
 
-            elementos.append(Spacer(1, 5))
+            elementos.append(
+                Paragraph(
+                    "<b>Interpretación del registro:</b>",
+                    estilos["Heading3"]
+                )
+            )
+
+            lista = ListFlowable(
+                [
+                    ListItem(
+                        Paragraph(explicacion, estilos["Normal"])
+                    )
+                    for explicacion in interpretar_dkim(registro["registro"])
+                ],
+                bulletType='bullet'
+            )
+
+            elementos.append(lista)
+
+            elementos.append(Spacer(1, 30))
 
         elementos.append(Spacer(1, 5))
 
@@ -261,6 +319,56 @@ def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
             elementos.append(Spacer(1, 5))
 
         elementos.append(Spacer(1, 5))
+
+    # ==================================================
+    # AÑADIR REFERENCIAS
+    # ==================================================
+
+    elementos.append(PageBreak())
+
+    elementos.append(
+        Paragraph(
+            "Referencias",
+            estilos["Heading1"]
+        )
+    )
+
+    elementos.append(
+        Paragraph(
+            "Las descripciones e interpretaciones incluidas en este informe se han elaborado a partir de la documentación oficial de los estándares SPF, DKIM, DMARC y STARTTLS definidos por el IETF.",
+            estilos["Normal"]
+        )
+    )
+
+    elementos.append(Spacer(1, 10))
+
+    elementos.append(
+        Paragraph(
+            '<link href="https://datatracker.ietf.org/doc/html/rfc7208">RFC 7208 - Sender Policy Framework (SPF)</link>',
+            estilos["Normal"]
+        )
+    )
+
+    elementos.append(
+        Paragraph(
+            '<link href="https://datatracker.ietf.org/doc/html/rfc6376">RFC 6376 - DomainKeys Identified Mail (DKIM)</link>',
+            estilos["Normal"]
+        )
+    )
+
+    elementos.append(
+        Paragraph(
+            '<link href="https://datatracker.ietf.org/doc/html/rfc7489">RFC 7489 - Domain-based Message Authentication, Reporting and Conformance (DMARC)</link>',
+            estilos["Normal"]
+        )
+    )
+
+    elementos.append(
+        Paragraph(
+            '<link href="https://datatracker.ietf.org/doc/html/rfc3207">RFC 3207 - SMTP Service Extension for Secure SMTP over TLS</link>',
+            estilos["Normal"]
+        )
+    )
 
     # ==================================================
     # GENERAR PDF
