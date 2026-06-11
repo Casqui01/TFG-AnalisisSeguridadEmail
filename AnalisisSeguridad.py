@@ -13,7 +13,7 @@ print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
 print("=====================================\n")
 
-# DOMINIOS: gmail.com, outlook.com, yahoo.com, proton.me
+# DOMINIOS: gmail.com, outlook.com, yahoo.com, proton.me, icloud.com, zoho.com
 dominio = input("Introduce un dominio: ").strip().lower()
 
 dominio = dominio.replace("https://", "")
