@@ -19,7 +19,14 @@ def analizar_dkim(dominio):
         "ymaildom",
         "ysmtpdom",
         "yahoo",
-        "mail"
+        "mail",
+        "apple",
+        "icloud",
+        "sig1",
+        "sig2",
+        "zoho",
+        "zmail",
+        "zm"
     ]
 
     encontrados = []
