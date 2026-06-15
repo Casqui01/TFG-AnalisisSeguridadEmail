@@ -1,0 +1,80 @@
+Delivered-To: pruebadkimtfg@gmail.com
+Received: by 2002:a05:7022:ba9:b0:137:f4b8:f5eb with SMTP id cy41csp1427129dlb;
+        Mon, 15 Jun 2026 11:14:38 -0700 (PDT)
+X-Received: by 2002:a05:651c:b10:b0:396:8c16:6c45 with SMTP id 38308e7fff4ca-39935755838mr33026711fa.23.1781547278619;
+        Mon, 15 Jun 2026 11:14:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1781547278; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LS76KdmNtS/Osu01GlW5bcF7g2+gokcP65iGI0QEJ1YrvZqRKdL/MgM+i5mnj6xkKq
+         0/Zh2UYPY4jCeQrb7F2jVkt6hiuy3vCgpQ1tBYZk86MP6xqvzRFXtopNvgiPVU1gY4Ch
+         d9nP3sQ/ddOuc+68oVrv4Xqa5un1Z55hTy2cW/FySGAX0sSSDEtrrEcMHSsVOfwPC/n2
+         ve1kSnArXia1yv1sziW7+4AG9H/suH0MWMgbn5bn7DWFT7lHq/PkfLPz4m9LvnkmbN6s
+         k/3gKW+RRl9HmiqUWKYShxmXaXXIOZZ9g6ex6KNKQarLn/KciIWI5JvQjdu/c9CEeBDf
+         bMhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:feedback-id:message-id:subject:from:to:date
+         :dkim-signature;
+        bh=hlXifUxGLx/rcFzX8YOIT3JAU9ueTvFgusmcIztPR3I=;
+        fh=OomEe1saHal8dYaWc3jzdrLXbFjhf/8CnAPE8vg742A=;
+        b=SKlAeR4yF67xcGpLHlzAzm++2ex0c+5MemJRnGixyp0uKqphpQoSGdcNSoiN0j8AHD
+         0Bc2Fpf7BFJAQ+cv/2FfodCtjMNzKw8pmnqQG0yPJViuP5Kg7LIa6rMD6feUE1xOPbll
+         QACx+yZndVPKx/Y6YrVpllnDCS602h9LaBBwmqN1LHehko68oL5UAOp2TZuT64f7SXPH
+         c1zAhJWPshMoRB9ZDh4wfchr4YfEgHUOOOJBl6XiIZrikSnjTTqN5CqOknQB68W2xX3X
+         stsyq4hx7eT/LBSaGF0RIvypBj4aLmOhmWA5UyEmO08JlgelWFKDrc2GiEFXc2D6BT42
+         AdXw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@proton.me header.s=protonmail header.b=ku5iaQI6;
+       spf=pass (google.com: domain of pruebadkimtfg@proton.me designates 79.135.106.97 as permitted sender) smtp.mailfrom=pruebaDKIMtfg@proton.me;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=proton.me
+Return-Path: <pruebaDKIMtfg@proton.me>
+Received: from mail-10697.protonmail.ch (mail-10697.protonmail.ch. [79.135.106.97])
+        by mx.google.com with ESMTPS id 38308e7fff4ca-3995c1cc998si1371851fa.301.2026.06.15.11.14.38
+        for <pruebadkimtfg@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 15 Jun 2026 11:14:38 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pruebadkimtfg@proton.me designates 79.135.106.97 as permitted sender) client-ip=79.135.106.97;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@proton.me header.s=protonmail header.b=ku5iaQI6;
+       spf=pass (google.com: domain of pruebadkimtfg@proton.me designates 79.135.106.97 as permitted sender) smtp.mailfrom=pruebaDKIMtfg@proton.me;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=proton.me
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail; t=1781547277; x=1781806477;
+	bh=hlXifUxGLx/rcFzX8YOIT3JAU9ueTvFgusmcIztPR3I=;
+	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ku5iaQI60NGBqBBsWtad8g6tXP+UpUZp/U9veTl9Ej2j5Vsx+hn1JtPyPeWoq/PM2
+	 zY4dZgO3Fv+kqOIZduTzGis0vPoKqyVEPkQs95BGlLwXrdTPC2ElaQiyLHyyinu8SW
+	 uCOjXLd+JLpKXbWuTwdM0znuVTpvxtb1D7KK6yBPseVR65bkAsP/8SsSG19YGXDoEn
+	 ydpsIX8aqKy/+Knbiiks2Pe8ws5gtaEd7pVwwu5tqxJ4Sr4b9pJXUt9UFqTU9iiQPu
+	 GZlf4vPWIfv/qxMdq2ReS0GNWA/vykqLzOikSFlS8+avdlAShEiq6evmmV5qXtw5dK
+	 Dl92iOQGuaYFw==
+Date: Mon, 15 Jun 2026 18:14:34 +0000
+To: "pruebadkimtfg@gmail.com" <pruebadkimtfg@gmail.com>
+From: pruebaDKIM <pruebaDKIMtfg@proton.me>
+Subject: Prueba DKIM
+Message-ID: <EfqjwcOktTZidpZvqa115zcnPnv8quE-JGgdMzGnNLUN-0jHSw2rUgtWgjUl07e95c7kWnszZTRSu-fVLiTD_iIeC1sr_KqGCvUeWtsNBXg=@proton.me>
+Feedback-ID: 203683613:user:proton
+X-Pm-Message-ID: cf3ad7c59ff599e25656eb55efd20c291bc28db8
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="b1=_vnNJC78KoW0YgcUKZ3bRNmDjlBKXFnUFQOriD5jAc"
+
+--b1=_vnNJC78KoW0YgcUKZ3bRNmDjlBKXFnUFQOriD5jAc
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+SG9sYQ==
+
+--b1=_vnNJC78KoW0YgcUKZ3bRNmDjlBKXFnUFQOriD5jAc
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDE0
+cHg7Ij5Ib2xhPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IEFyaWFsLCBzYW5zLXNlcmlm
+OyBmb250LXNpemU6IDE0cHg7IiBjbGFzcz0icHJvdG9ubWFpbF9zaWduYXR1cmVfYmxvY2siPg0K
+PC9kaXY+DQo=
+
+
+--b1=_vnNJC78KoW0YgcUKZ3bRNmDjlBKXFnUFQOriD5jAc--
+

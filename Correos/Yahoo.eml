@@ -1,0 +1,97 @@
+Delivered-To: pruebadkimtfg@gmail.com
+Received: by 2002:a05:7022:ba9:b0:137:f4b8:f5eb with SMTP id cy41csp1426258dlb;
+        Mon, 15 Jun 2026 11:12:56 -0700 (PDT)
+X-Received: by 2002:a7b:cc8e:0:b0:490:b0e1:2161 with SMTP id 5b1f17b1804b1-490ec4c1396mr145312195e9.2.1781547176029;
+        Mon, 15 Jun 2026 11:12:56 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1781547176; cv=none;
+        d=google.com; s=arc-20240605;
+        b=AclQ2xBp2+4y64IO3kV3XjG83utymD/pwOHOJ32NwauPosmLYmUQFSKavIzO9bl76H
+         KmJgnRFPCWmWY74uNONa8pKRGPzL9ZXesblRD9ohjqqY7MdwQiLHV7RCP3LB+I2zZf79
+         1Dmo8SNC8akVddwOc96l5n+kAGp/MXli259yGejnuhmU6iCitVmMlt+o1su6lSdjsqGR
+         xAYt+HofWKgHrcVDLjlTEXjxKt3ooCOvQAHinPhbEdtAm6g5aG1pNAbnUoQLbYeaYxKC
+         E7H5YjN00+4f2KRrdnBqrjbeFCo7SgZlyg+G22CAvYAnAXBcmAhfUl2Hd9GmlMjBnhHa
+         uYoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:subject:references:message-id:to:from:date
+         :dkim-signature;
+        bh=7wiwrXS6iDxuQ4mLZpTy5rjGaGYkGqWGicxegEdzxVg=;
+        fh=OomEe1saHal8dYaWc3jzdrLXbFjhf/8CnAPE8vg742A=;
+        b=OO3xm5fVF5wN3Z/VMmBmyVAOwxiylfYX86sM7mCLlFNrjxyvVCJ3on2+c6eIMk1+xF
+         +S5KDFyMF513khs14V72C29JpAgDJdFM+lrLocczqbmq5o1l7AiuJqJ7xK2kSXWJETjl
+         ueiVYucGj/fEqH7KpuCcAldISU5v66Ovn4AosMbo0ZyLHGCTFrfkdM0jsRvne2YiseWp
+         Ip5T7v6+9z7Q8Bf6mfOgstKbZEthlmQm4zxubwKXpBIZoeebYWI1RnxwybAxN3fbReWO
+         viwlnQeYY8RIX9Y2LLrbPGA2R2Zow4Yqq08rnVGXzT2tY3WCyaRGDGnDOEs+D9+3fC6s
+         XYRQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@yahoo.com header.s=s2048 header.b=oA0Rzhca;
+       spf=pass (google.com: domain of pruebadkimtfg@yahoo.com designates 77.238.179.147 as permitted sender) smtp.mailfrom=pruebadkimtfg@yahoo.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+Return-Path: <pruebadkimtfg@yahoo.com>
+Received: from sonic304-22.consmr.mail.ir2.yahoo.com (sonic304-22.consmr.mail.ir2.yahoo.com. [77.238.179.147])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-4606f28dd0fsi17842136f8f.77.2026.06.15.11.12.55
+        for <pruebadkimtfg@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 15 Jun 2026 11:12:56 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pruebadkimtfg@yahoo.com designates 77.238.179.147 as permitted sender) client-ip=77.238.179.147;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@yahoo.com header.s=s2048 header.b=oA0Rzhca;
+       spf=pass (google.com: domain of pruebadkimtfg@yahoo.com designates 77.238.179.147 as permitted sender) smtp.mailfrom=pruebadkimtfg@yahoo.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1781547175; bh=7wiwrXS6iDxuQ4mLZpTy5rjGaGYkGqWGicxegEdzxVg=; h=Date:From:To:References:Subject:From:Subject:Reply-To; b=oA0RzhcavVnQplfnYJkMCLid0FNbTk0lWq+FGdSURtRWdXxtvdXCuG2cIrgUfkS0PF4RTKr7/WgZi4p5qM8eEg192WLnE8pGBzMf0fN6T+vNAyWkgd4iaqH+Gp2SAeTAQzwgvs7vaUTHB4El7+NeoxCLFY83Is+dE+zWnTW3LpOKx1NYbjih2n236+tNZboJrCxfd4fymG7g6T91uGf+JHrfhofaXid+WmacB7Hqv1b4sRWJQlAS0DeLEQD7sf4wKRIqUP+knmUwVN7bTbFxCEtObsG207h1otl60RFIN7FXgubbWSgwmBj4/cCAvkF0sFmmWRKAYGe2dBiW4XWzwA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1781547175; bh=UAv4EOYa1tEPacYk4pWn2hHSNyhzdbYvrIW0hPrIg/n=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=tw/kPqB0h9NJbS8P4vQOEtfd5ZYi001uTZm7V6OCY64ASei2M7CF5Em99LoxqOjdMFpB5K6H7G/SiQgY2HsdEMFhgPcFTJ4lgWKGh5GyGvIyX6ZHeBesRWWoKckeu+UmBqNqEHMcHcmPelkzteKOPueUnPDeD7HoWoGWSb348yQi5zUkv4C9hVX8qfHA/hTIl+iHcWnIFbyPiKbH2W5YojMaUeDzB9Ak7k0CHzZhPpoE85I4+8BcAF8UrKZVtlAXkEWupBsT9dVC1V9IB7Es2gNZmjCPzwdtV/BV1FDDMEXqUctQMEEo17xV+msoju9MDEcKjjnTASIkKp4p5ie2ug==
+X-YMail-OSG: 3Mz3jYQVM1lssxXAufYMUpqhPUwtQiOMtfYcwTmCf5tTsV1LingeDOAy976kzI_
+ pQK.K3b8zaYEEjsKMR6enAZnpSHBueDfBYMXWxgNJN1AMYlAGOaz8BflGS3GsPbl5KOGlPBjRRxr
+ IBLDOND8GDO9yHlOwmZZdf6C5QjhajXWdVof5JurGJdqpS2scuMPyVd0CCQUOiTe5VdPtBtRPFCW
+ bBI2uHdD5ZN3wtm55CF0Z6LWFjcB4PTrVTp4te.e5NAiNGBP7sV1DEm9Z9q8k60uMpE3GteVptVb
+ Ezs5Q4VufjIfTjwlggZlaJ.BrFMVtOGzcKhIdBK.wkdFubUOJW6iFeo8b_.xXYkBeTBaZOslA1y4
+ xeU2XXLJf.cxxOQ0gueyLeQvy8JNYjRzqOnFwnQaVUYqgNpN63Kb4aoJxLqWj.MXFJnvdhCCeWrv
+ 16IQyFp8pHYFJB3p7SjoOqOB8v2G0LfsuvlKPVUx8OD8EZjPLgjczgyQQ23ipLJsbXF3RfLEYKXL
+ 5AUYLz9176zUKQbfnCdIdqNhy8tku8S3DfAo9R9FAvQUEpc6Wp_XMr5swBI5bKNGIKDKfG4hxPto
+ ju0iQUQ3xzqJ5WM9zp0CLRi5UHxQExut9EUMSk9pSF_LiEkJz1JU5ic61yuSZqWF9Pmj7v9LJeJc
+ hfJOBD1IA20JYz_Sqyg0pvXckQV0_ncBhf1tWlVaYuYuG1EnbaCd02SKghZ8U29FXQgaKpjzZGgO
+ 5OKYeFJaluAdrr7bEbU5FZmRcumK3u0xPWriVkI3Q3X71hdgy7m_sgenRhPToHvnuEtkefogRJiC
+ ZqN2SvZTAUUlg6rHS.IfogxQp_jytiiUDSB0iAj.4azO5op2UihaC0MGE8bAmZ.DgftOUWyeL3uA
+ EudFsJ.JGZA2B9YPsFZ2.9H.CDMVeWzm4fm6bOJobIxg3QGGAc5ADoC1lR.YaJbOtZWrAYg3_quQ
+ kLfyv26SlEJjB31XF6wE.BuaNHLkjrsHoa7_qdrmiOBgWKiruHC3h7HFaARZgGEhYdynp2SkPSwP
+ 0Re6IZdFGqh8gwW5uIgPReoDHxnv.rrPwiJo67GdQOY432j95xyIr7DOfQZol8pp8t8xVHFjPjVg
+ YIZSZugbJG_EFeUWOmCaweQgWapZN3EkovZ9oGAaJTGpW.NQOfiBBHe.eDrpll_53H6sjVlA4uyu
+ m9edX0Mm4sr6wp90_N5iwFVtDIEN8FpDPwRqIeKF8twv4_rCbVhF4DRbXPGJRZvRMcu94Md4mG8S
+ 1mAufmHESedHdlLha6rvuTxOeP9NjoOt.dBMiB3PaqVmC.DitFCO1eYcR7a4QVyZ5CC6fLFX5b6s
+ LZsfUtMCAmODIR2JFh7WLXPABMKpmtKat9ZwDMJVu7VQcgUwT5dDlSydhKWgdrY74p_G0n3ozEZB
+ vs2xamkmkIQZD.OAZ4ZwOwvvGzncOXquT5ASAaWPx.Iv.V2oiCF3D8cOmfSe5zbe5BAbNaYuksSY
+ JoXg6XHTlwHkQYmUdjdl1n2c3EEqkqINiX03rnB7nWgO29xReRO9JVoBkkYghHmZTMvXpe0K5l3F
+ 0hyEOJJ2cbWmOuf.iX5U8H5NvxKsILZmrXFn5vClKE1uzpVEbHCZuLjXkDyoWCkfKtCtk.9Rxhni
+ Jf2dUCT46KbBHgQS5MFHd0S8uaP4neSeFUF6dxnBUUTjfDQk7r9P2nVGX_MKHcLvjhW1zfB6QVad
+ q5o4PkPgUTFBYKBdgwtd70T9SwJk.9yIoFH9YiX8knxzoZ2UulgjuoejCeNfASh.wNQzvEEC8Oos
+ BlR7IehAdVDsY.sToxEOLpuXXdwZDFYHDMsrJhTr6Bn3qrVvtjZ5u4rL48rt1ucUmoX.G2e9XiL3
+ tI2654dsE_OmirFuYNESlWCme_lkKGO30RNnbjR8C88a3KGbA8X7.87Aahxg5FFqFTT8gGhcH9ZM
+ IIIcFBzfZxv3H.oWcApDB5iUBhf2_zzMDARuRtW61d01DLr1rTanI9jrA3SmMe6eQ3zKgrAf8cRX
+ Wuu9zB7wHlN.eYPYJqBuw0UAQshSTjizbaDdRg7K7Dx.OZyCguAI6AkXZSHQHkv7oFZm8Q2sebA3
+ AwueF0mR4KYs3oC790IGDZrKkBgTSblfoLUOfPjM738M4l6RSPDkabRI-
+X-Sonic-MF: <pruebadkimtfg@yahoo.com>
+X-Sonic-ID: 1559d688-b87c-4bb5-b15e-eac6bbf957ab
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.ir2.yahoo.com with HTTP; Mon, 15 Jun 2026 18:12:55 +0000
+Date: Mon, 15 Jun 2026 18:12:53 +0000 (UTC)
+From: PruebaDKIM Testing <pruebadkimtfg@yahoo.com>
+To: "pruebadkimtfg@gmail.com" <pruebadkimtfg@gmail.com>
+Message-ID: <1750991030.3468807.1781547173658@mail.yahoo.com>
+References: <1750991030.3468807.1781547173658.ref@mail.yahoo.com>
+Subject: Prueba DKIM
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_3468806_1952133285.1781547173657"
+X-Mailer: WebService/1.1.25942 YMailNovation
+Content-Length: 492
+
+------=_Part_3468806_1952133285.1781547173657
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Hola
+------=_Part_3468806_1952133285.1781547173657
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<html><head></head><body><div class="yahoo-style-wrap" style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-size:16px;"><div dir="ltr" data-setdir="false">Hola</div></div></body></html>
+------=_Part_3468806_1952133285.1781547173657--

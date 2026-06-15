@@ -1,6 +1,6 @@
 from Modulos.AnalisisSPF import analizar_spf
 from Modulos.AnalisisDMARC import analizar_dmarc
-from Modulos.AnalisisDKIM import analizar_dkim
+from Modulos.AnalisisDKIM import analizar_dkim_simple, analizar_dkim_avanzado
 from Modulos.AnalisisMX import analizar_mx
 from Modulos.AnalisisSTARTTLS import analizar_starttls
 from Modulos.GeneradorPDF import generar_pdf
@@ -13,7 +13,7 @@ print("=====================================")
 print("=== ANALIZADOR DE SEGURIDAD EMAIL ===")
 print("=====================================\n")
 
-# DOMINIOS: gmail.com, outlook.com, yahoo.com, proton.me, icloud.com, zoho.com
+# DOMINIOS: gmail.com, outlook.com, yahoo.com, proton.me, icloud.com, zohomail.eu
 dominio = input("Introduce un dominio: ").strip().lower()
 
 dominio = dominio.replace("https://", "")
@@ -61,7 +61,12 @@ else:
 # DKIM
 print("\n[ --- DKIM --- ]")
 
-dkim = analizar_dkim(dominio)
+modo = input("¿Quieres utilizar un fichero eml? (s/n) ").lower()
+
+if modo == "s":
+    dkim = analizar_dkim_avanzado(dominio)
+else:
+    dkim = analizar_dkim_simple(dominio)
 
 if dkim:
     print("Registros DKIM encontrados:")

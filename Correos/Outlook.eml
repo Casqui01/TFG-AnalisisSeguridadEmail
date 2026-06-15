@@ -1,0 +1,154 @@
+Delivered-To: pruebadkimtfg@gmail.com
+Received: by 2002:a05:7022:ba9:b0:137:f4b8:f5eb with SMTP id cy41csp1423437dlb;
+        Mon, 15 Jun 2026 11:07:42 -0700 (PDT)
+X-Received: by 2002:a05:6a20:9c97:b0:3b4:6026:6c5d with SMTP id adf61e73a8af0-3b7e49304demr217311637.5.1781546862116;
+        Mon, 15 Jun 2026 11:07:42 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1781546862; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=ZD+RQW1tu/0WUZxCqzIFkJlNHfbgzcE5tT3YgmlG/MoXFhPltM4aZW41+av7IvAnBo
+         ua66um8LZqsOrz46y2Jgju9CXmnsZFjfAWvB3oCt2uT1sTu0gcPddctcSDSE0TIDu67E
+         tKr1KWpLppqAYxtP5Pf+rkxTn+yHobYNDdpQtrqHKdv4YfZUemxDhORAIgxSKrlZu7ZH
+         Vv7ji7ZPaXCC0iztRs/amtQ3YtagZ9MjGaTLafSkYAWZOEw1lSA4p71B/RHMXitHo8r/
+         nEO8MMXMj7ZoOumappkThTGepnzktELQR/+7ycRi2BNuGex9KU4EkMAfpqMNDr2uvosD
+         Ykvg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:msip_labels:content-language:accept-language
+         :message-id:date:thread-index:thread-topic:subject:to:from
+         :dkim-signature;
+        bh=HgK9CO6ua7wuB48UGTlVT8UolLScUpVmY60ZgPB/3g4=;
+        fh=OomEe1saHal8dYaWc3jzdrLXbFjhf/8CnAPE8vg742A=;
+        b=X79I7hIBfWQvOdMkGDkzLjMNn2J0jmOaHibCsIf9UyEVWbQNusu7VyOydNO8+Ct3eX
+         t3Hw3bt4GiU91iZmX9fJ9YrahBrCX31CXZDn1bUwZGRRngec0uNNaFpcE0j7MjVVGHtb
+         TPhHeiVS7uDPQZKP8Fmc6zuGPd77Cnlrt7mIaCuEFaCUyH5/j2Ng1OJl6qltFJ/4FaWF
+         Mto/9CkDekALwXGa8DRUy6MiaoK07OHjZ4q8tlXEo/8f8I9FEjJYEtq5b8Bf7oxiG1IC
+         4ed9ql5KGBSDdfeWXQKkGW/lRDKyUvKjiixvfiwJtgAovhZcJes0ISrc/CXpVYznMcCG
+         DVmg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@outlook.com header.s=selector1 header.b=qbCMJka9;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of pruebadkimtfg@outlook.com designates 2a01:111:f403:d200::1 as permitted sender) smtp.mailfrom=pruebaDKIMtfg@outlook.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=outlook.com
+Return-Path: <pruebaDKIMtfg@outlook.com>
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazolkn190110001.outbound.protection.outlook.com. [2a01:111:f403:d200::1])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-c86653f58b2si18415110a12.273.2026.06.15.11.07.41
+        for <pruebadkimtfg@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 15 Jun 2026 11:07:42 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pruebadkimtfg@outlook.com designates 2a01:111:f403:d200::1 as permitted sender) client-ip=2a01:111:f403:d200::1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@outlook.com header.s=selector1 header.b=qbCMJka9;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of pruebadkimtfg@outlook.com designates 2a01:111:f403:d200::1 as permitted sender) smtp.mailfrom=pruebaDKIMtfg@outlook.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=outlook.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wOf76yx3hLw9h+e0tfM3JZBtsKrMvcWKmtl6C4xboAbe+Bi4jZJX/jLgxM8ayW28JigbgzQ7mGmL8A4OsXVefuwmDFrwyuo/PBp6sQH76E99D/X86dgsyaRs5tVaiRVDykIb10D9wjKZ5hrvuJsd7ZWrGYb3q9xy2Lgaak1VV5kYDnZ38eIcuHoYUjCChWnKP5LMiGk+QNJrO1eOXMWw0/o2DJ1MugGrfnRFB53r9Y32z8pkmES6SsifomSK0an0TZFh+QQJsQdnfxzuAKSDGQ4/+8zjSKUDaqPUdgsjxLkGAb+gQWqW2xSPUB7HKVDLMdrfuB/V7TyB/tlVBM0a9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HgK9CO6ua7wuB48UGTlVT8UolLScUpVmY60ZgPB/3g4=;
+ b=Ckj3EAn9JUqzoNKM6mjlBx5qZTX5BHH/hjcX98jPC0MVqMvdGe3xPxHA6wg09Zh1e+ugHchdXTamP2ipCqrc8Fcuu1OwqksAtsFwYLCN8S/WORScRgYHgtyAeWaOj9Zqi4TA+6MJX9lY08D8hEFbd+bemIecpOEM8OIKA72tIE7Uzy4UuZnFP/AZ+EFHzVuH8Oq6mtDI8CWg7608v+wc6/tYlCaNF7rt09gco1OwFL+0EU/+mKJ1YA+QEU1pAKKAioH1RUFRiBpq94tPyFNo6cyyRyZoB76qB5gXL90OsPJ9XAYpJEQVXJ7K0+mTsvPZCm3Mw9GAL0WEYI/qg9WJ/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HgK9CO6ua7wuB48UGTlVT8UolLScUpVmY60ZgPB/3g4=;
+ b=qbCMJka95qVVdT02pg3WivqujzlZ6bE4djAkoY4oxpqoYghwUoJEwh5cWQOLupQVY2Lm9kdviS5vIOB8AVfybFdD3vqa+VPp7uhSOvJroB0cCdxhlBnOQgs63oxa487QRN+xpsAl1rs8LrEoStqyb16QVDNBU74ivtGEuXU3aN3fyi+kXtfC098feWwhN3V+bTQyvTAoFc8w5YUUYwoUamLvc/muSqZvSK4VqH9/lV3mmcGDvUZtgPY3JC+5Erd8tgnbkqsq+AmW8wFFCTFlnikAB8ASLlb9H8f8g2RVxSdugdbj4onUoLFBopKMe/qLtKgbZOFKNo/3zGqnnjfA+w==
+Received: from GV2PR02MB9494.eurprd02.prod.outlook.com (2603:10a6:150:e1::16)
+ by GV2PR02MB11754.eurprd02.prod.outlook.com (2603:10a6:150:2d2::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.113.18; Mon, 15 Jun
+ 2026 18:07:40 +0000
+Received: from GV2PR02MB9494.eurprd02.prod.outlook.com
+ ([fe80::910d:2b0:c05b:15e5]) by GV2PR02MB9494.eurprd02.prod.outlook.com
+ ([fe80::910d:2b0:c05b:15e5%3]) with mapi id 15.21.0113.013; Mon, 15 Jun 2026
+ 18:07:40 +0000
+From: PruebaDKIM Testing <pruebaDKIMtfg@outlook.com>
+To: "pruebadkimtfg@gmail.com" <pruebadkimtfg@gmail.com>
+Subject: PruebaDKIM
+Thread-Topic: PruebaDKIM
+Thread-Index: AQHc/PHa8b+XBAJAzkOdgLSGn0eeKA==
+Date: Mon, 15 Jun 2026 18:07:40 +0000
+Message-ID:
+ <GV2PR02MB9494E81EFB8315B7BAE17D5DB3E62@GV2PR02MB9494.eurprd02.prod.outlook.com>
+Accept-Language: es-ES, en-US
+Content-Language: es-ES
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: GV2PR02MB9494:EE_|GV2PR02MB11754:EE_
+x-ms-office365-filtering-correlation-id: 9c4bc6ab-5999-414c-11c5-08decb08fd24
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|7071999006|24021099003|39105399006|20031999006|15080799012|15030799006|8062599012|31061999003|19110799012|440099028|3412199025|40105399003|3430499032|3420499032|102099032;
+x-microsoft-antispam-message-info:
+ 6FKDEMR7tptZux7zaSgz/2nRstp+UwTWorDxHpeoBb1SU3IGHhe9UeuDAKjgeouz1YZ25tpMjgaIsimHvSpVT5QsPoE8sGovyaqLjo5/CdjvUX+rcs6ZhbYVUWmrbl7vaFVK1X1GtyNKZfkxUVg7gj5kucXwLAYyr5KhOfdK27gmayFtSMqIDIJmRjhydlQf0j0JVTarGR/Z2InsREMvt1cCro383J4p7XjrZjOMuzc/YrGcaevZWTqMFwCAyfqFRPMEKK9VZbaJXL3wq1TRKQL0ir8YWj4pLI0l3434RPjm8F8fpq+bjKPw7UWSMJ9YNamRQfMV4eD5tU5iGC3U2bfnUJo1geEe5AYQA/RfjKmoOC7jPdS8qTnh1RyoqY8RBs7JH8+hMCirOLVDvMubRhCQ59NH3iBbJ+KG0ci6gARp2jr5cUAUKkZ6QTO79Ir+o/0IYvK7caNrGoeX1kyGja+dWuUpecA167sA4STwCgtKJPinIME5W81Nqw+1Mpjv6c9S2k0j0PPIDe1agPHLWtPhx1YxNNhB3qvWv5jHmqziGOAEO+MPGCs2hHI+9sQYixEdy4Q6r37DsgCyZV3RWXXgU3Z44SeagyUDlIxa2JDC5DDgesqt4fm54dcxeCBJqD22Md4/xV7tQGtjSQgqHfwaiUdI+mvpYPbg1jVKEMkvfOkzETK1xhfYJf36qxbx7VXt+CSvLWi7zyo7GuE/lXZPkReNrUk5WqfqFdhvJ9/vbQiWzlhtFpqa/XWiY8X9
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?8py7ymII1JNLeBp9/hmpMlqwWsoNkitPNak1fiQcOtRw9iUgRq/O8JKztz?=
+ =?iso-8859-1?Q?7O20leqxyuvFV8vKDrcSWurV9PsQ3Dn6d1ZMlba67rH/txyCQcKepEqjWu?=
+ =?iso-8859-1?Q?zLyn5spkVTZPOOIyUEvhgCQPGU4RZaWrUyLkeP+oFz3lYUdHjp/kE4Lolo?=
+ =?iso-8859-1?Q?3dLMkKeMpgpbj1f7oEktc0Rfy4vpn2EdxKnl+Ub82OCybe/d/ipx1dnHD0?=
+ =?iso-8859-1?Q?1HNd/FJzQwogsZQbv6o7fdbv3vOGf1VgBMcCs+dcJz6V/YLUr5jIKTHB5A?=
+ =?iso-8859-1?Q?3YiI3m0Rr+D4oyOpBNaPt02Vx0NXmNWtkQEYllKFAirEthUWDp6f/exY49?=
+ =?iso-8859-1?Q?Qn/f2Y5+C4HSO1eE/Is1H/yMNbkSjZMC/lbGK3b65h1peqEruonly1RRaA?=
+ =?iso-8859-1?Q?pDfEmXc4gBnf/4N8itPlddPeGqji1bPH1tkSARTdfIZA9l2e5gAAnwFAWh?=
+ =?iso-8859-1?Q?CiE+l7m6qSDLi324odiaiKaTypUnimoFrIBIRTMaYTyJue7kQ48lGGJ9Da?=
+ =?iso-8859-1?Q?MNK4u4XCHvELwHKGbxslwdY7wDy/1U3JfNbeuuj/Yz4D1S5rQ9NvkdhBlr?=
+ =?iso-8859-1?Q?glDcEj58j/N2gHhXYZrWs7WJBWiN28R9cwXnKz363SMEVGFbL2gnbf+uHx?=
+ =?iso-8859-1?Q?2kcsJ20YgHqiXoyubbL6KQO11itFzpzVTp2ugCCCXRQp4Id9I+n8kb3BlS?=
+ =?iso-8859-1?Q?MvsdQIOyATyTZsgozXER+0LRNhIjVeil2oJpNFmltPXJ3h6zsyeGfv5Eat?=
+ =?iso-8859-1?Q?BAolgP7vogL8sifO4ROmPz241sj+T28NC5GWS6+1/aOCP3NyRpmdbD+ssk?=
+ =?iso-8859-1?Q?VZv6nX9YormYl4cWhCpe7K4J8X9hCwLzO4+Hs5UhnefU+8t7w7JtrxbVGT?=
+ =?iso-8859-1?Q?MDYVz0PAjqVngtPzV63fCY1vl4hSmKGhkxVh1z4Rgn1Rd34K7plSKB41k0?=
+ =?iso-8859-1?Q?S0mFLfTIieLbgMqCvnGAgKm/0Aw5krjby2VTFQ1x0+ICgteclAgT0jtdlU?=
+ =?iso-8859-1?Q?l/BHEq7wa/az7/4O7i5/QS1LenI2+Z6WfA6mT2ibIbCD1l5/ZYcqaybOjG?=
+ =?iso-8859-1?Q?XWdR3YXirj4/glqAuybfubgsP1LeGfAP48ogmz/uVtOKwyyukMqoOk4/fU?=
+ =?iso-8859-1?Q?4imxKYFFq5yqQWmf/hYfwpP0CcECy/D2FRJH9OEnWZmgzq6KERv5M3sw8p?=
+ =?iso-8859-1?Q?DImjIARfDMEUxGqViT25wZvZ5PogpWbkHydahAt/LUUZ6WwCBlFl/QLaTw?=
+ =?iso-8859-1?Q?+OWbAUlRSAfQIRzHHMrr7LVLgUIH7IKu1YZfOrtWSmx+rMiDm527IAIWsl?=
+ =?iso-8859-1?Q?J/EIrSWLNi45ugYp+GbyHHk3Em6mMYBxn/4blcAUMhjrhpVsknjuC2mWQ4?=
+ =?iso-8859-1?Q?CQ+Lge51SaUTXz0dvDXIxygDaf/uXgeykh9/+1SpfnIPp7oD1qTgFxFkxv?=
+ =?iso-8859-1?Q?+dVivmbDcGpGoXV/?=
+Content-Type: multipart/alternative;
+	boundary="_000_GV2PR02MB9494E81EFB8315B7BAE17D5DB3E62GV2PR02MB9494eurp_"
+MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR02MB9494.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c4bc6ab-5999-414c-11c5-08decb08fd24
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Jun 2026 18:07:40.0307
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR02MB11754
+
+--_000_GV2PR02MB9494E81EFB8315B7BAE17D5DB3E62GV2PR02MB9494eurp_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+Hola
+
+--_000_GV2PR02MB9494E81EFB8315B7BAE17D5DB3E62GV2PR02MB9494eurp_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+1">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+Hola</div>
+</body>
+</html>
+
+--_000_GV2PR02MB9494E81EFB8315B7BAE17D5DB3E62GV2PR02MB9494eurp_--
