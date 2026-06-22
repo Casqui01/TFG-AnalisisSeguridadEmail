@@ -5,13 +5,13 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 from Modulos.InterpretacionRegistros import (interpretar_spf, interpretar_dmarc, interpretar_dkim)
 
-def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion):
+def generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion, modo="simple"):
 
     # Crear carpeta Informes si no existe
     os.makedirs("Informes", exist_ok=True)
 
     # Crear PDF
-    pdf = SimpleDocTemplate(f"Informes/Informe_{dominio}.pdf")
+    pdf = SimpleDocTemplate(f"Informes/Informe_{dominio}_{modo}.pdf")
 
     # Estilos
     estilos = getSampleStyleSheet()

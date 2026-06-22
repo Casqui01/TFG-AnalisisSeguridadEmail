@@ -61,12 +61,14 @@ else:
 # DKIM
 print("\n[ --- DKIM --- ]")
 
-modo = input("¿Quieres utilizar un fichero eml? (s/n) ").lower()
+modo_respuesta = input("¿Quieres utilizar un fichero eml? (s/n) ").lower()
 
-if modo == "s":
+if modo_respuesta == "s":
     dkim = analizar_dkim_avanzado(dominio)
+    modo = "avanzado"
 else:
     dkim = analizar_dkim_simple(dominio)
+    modo = "simple"
 
 if dkim:
     print("Registros DKIM encontrados:")
@@ -157,12 +159,12 @@ print("4. No exportar")
 opcion = input("Seleccione una opción: ")
 
 if opcion == "1":
-    generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
-    print(f"Informe generado: Informe_{dominio}.pdf")
+    generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion, modo)
+    print(f"Informe generado: Informe_{dominio}_{modo}.pdf")
 elif opcion == "2":
     generar_csv(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
     print("Resultados exportados a historico_analisis.csv")
 elif opcion == "3":
-    generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
+    generar_pdf(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion, modo)
     generar_csv(dominio, spf, dmarc, dkim, mx, tls, puntuacion, clasificacion)
     print("Resultados exportados")
