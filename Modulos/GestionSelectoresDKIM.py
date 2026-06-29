@@ -123,3 +123,5 @@ def gestionar_selectores_dkim():
         
         else:
             print("Opción no válida. Por favor, intenta de nuevo.")
+
+        opcion = input("\nPresione Enter para volver al menú...")
