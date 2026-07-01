@@ -43,6 +43,7 @@ def realizar_analisis_completo():
         puntuacion += 1
     else:
         print("No se encontró SPF")
+    print()
 
 
 
@@ -61,6 +62,7 @@ def realizar_analisis_completo():
         puntuacion += 1
     else:
         print("No se encontró DMARC")
+    print()
 
 
 
@@ -110,6 +112,7 @@ def realizar_analisis_completo():
         puntuacion += 1
     else:
         print("No se encontraron registros DKIM utilizando los selectores evaluados.")
+        print()
 
 
 
@@ -126,6 +129,7 @@ def realizar_analisis_completo():
         puntuacion += 1
     else:
         print("No se encontraron registros MX")
+        print()
 
 
 
