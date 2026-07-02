@@ -98,7 +98,7 @@ def seleccionar_selectores_personalizados():
     return selectores_seleccionados
 
 
-def analizar_dkim_eml(dominio):
+def analizar_dkim_eml(dominio, ruta_eml=None):
 
     # Configurar DNS
     resolver = dns.resolver.Resolver()
@@ -106,32 +106,33 @@ def analizar_dkim_eml(dominio):
     resolver.lifetime = 10
 
     try:
-        # Buscar archivos .eml en la carpeta Correos
-        carpeta_correos = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'Correos'))
-        eml_files = []
-        if os.path.isdir(carpeta_correos):
-            for f in os.listdir(carpeta_correos):
-                if f.lower().endswith('.eml'):
-                    eml_files.append(os.path.join(carpeta_correos, f))
+        # Si no se proporciona ruta_eml, buscar archivos .eml en la carpeta Correos
+        if ruta_eml is None:
+            carpeta_correos = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'Correos'))
+            eml_files = []
+            if os.path.isdir(carpeta_correos):
+                for f in os.listdir(carpeta_correos):
+                    if f.lower().endswith('.eml'):
+                        eml_files.append(os.path.join(carpeta_correos, f))
 
-        if not eml_files:
-            print("\nNo se encontraron ficheros .eml en la carpeta Correos.")
-            return None
-
-        # Si hay varios, permitir seleccionar; si solo uno, usarlo
-        if len(eml_files) == 1:
-            ruta_eml = eml_files[0]
-            print(f"\nUsando fichero .eml encontrado: {os.path.basename(ruta_eml)}")
-        else:
-            print("\nFicheros .eml encontrados:")
-            for i, fpath in enumerate(eml_files, 1):
-                print(f"{i}. {os.path.basename(fpath)}")
-            try:
-                idx = int(input("Seleccione el número del fichero .eml a usar: "))
-                ruta_eml = eml_files[idx - 1]
-            except Exception:
-                print("Selección inválida.")
+            if not eml_files:
+                print("\nNo se encontraron ficheros .eml en la carpeta Correos.")
                 return None
+
+            # Si hay varios, permitir seleccionar; si solo uno, usarlo
+            if len(eml_files) == 1:
+                ruta_eml = eml_files[0]
+                print(f"\nUsando fichero .eml encontrado: {os.path.basename(ruta_eml)}")
+            else:
+                print("\nFicheros .eml encontrados:")
+                for i, fpath in enumerate(eml_files, 1):
+                    print(f"{i}. {os.path.basename(fpath)}")
+                try:
+                    idx = int(input("Seleccione el número del fichero .eml a usar: "))
+                    ruta_eml = eml_files[idx - 1]
+                except Exception:
+                    print("Selección inválida.")
+                    return None
 
         # Leer el correo
         with open(ruta_eml, "rb") as archivo:
