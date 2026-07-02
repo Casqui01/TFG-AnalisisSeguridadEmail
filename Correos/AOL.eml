@@ -1,0 +1,97 @@
+Delivered-To: pabloreal2019@gmail.com
+Received: by 2002:a05:7108:301b:b0:579:2fff:dcd9 with SMTP id m27csp541043gdi;
+        Mon, 29 Jun 2026 03:36:15 -0700 (PDT)
+X-Received: by 2002:a17:907:720a:b0:c12:5a0e:3e0 with SMTP id a640c23a62f3a-c125a0e0aacmr246837966b.19.1782729375405;
+        Mon, 29 Jun 2026 03:36:15 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782729375; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aFHZNMNtmnnknIc9L4UipBLWMBCGPsBMgXDTp4xsxtZ5HHZGoOXElJD04JA2LTts4H
+         KDPMTIT8wNi1cFr8jpgjXnnItZrQ0DiAIMH++CoDnUCvQeEc4Ky0pfotZX87DFykikuk
+         FVLdR6Sy3td7zSyzjgVTLn+zf2cHATfXsjCLpQmm3LyvYGvLHz+YPVlsT8F245cFU/ri
+         vDPJnPyRp9cL/RPoTpZcRe8+Lv0sRmJjqZBl+0rza1xJ0G5kt9MEHO8d9H4S4vednOEq
+         yZVFuseOUbeAp8ylsrUwLssi5Rkkf5coSHpDns0Onq0DAmK6A0PqupjJoxiX4+WuuDFU
+         btXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:subject:references:message-id:to:from:date
+         :dkim-signature;
+        bh=dylKCsQphM2JZYQahfID0kcsAhs/OrS6Ry6Wni16HYk=;
+        fh=7E11XzCPM3UJVrICBGFUr52FAEU6V/5D66WpHrfWzl0=;
+        b=VMm9dHR8AQzK28xt7FSu2ZkwI0xiQYpZxDYeQ//fcVoxRZDA9Zj+odApdFzbY9rh27
+         sj+IB5IwgOn6siaPToYRQb2H6ypYq276lJ/A/h1sFtX3657jsvD6lNG7OdXkfL72bxfW
+         CISlHCzxS3yYnmDnl/uEXkiUjpk/z9ZABvAq9I4dMdBowcejws7XVBkrjT+aasdFnM3V
+         ZLeg9mW085V4g9jZsakCWoli/VfTGP3aBrC9cD04eYe9XbGqHefrvfN5y5gqlEkNwXxM
+         o5uKrV12w3Auj1wobfA61ndLU9oU6VY5hxaRtxsESQBucwrPTjEzyeh9Yzz7VphKd30l
+         Fjqg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@aol.com header.s=a2048 header.b=G+3EEYl0;
+       spf=pass (google.com: domain of pruebadkimtfg@aol.com designates 77.238.177.81 as permitted sender) smtp.mailfrom=pruebadkimtfg@aol.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=aol.com
+Return-Path: <pruebadkimtfg@aol.com>
+Received: from sonic305-19.consmr.mail.ir2.yahoo.com (sonic305-19.consmr.mail.ir2.yahoo.com. [77.238.177.81])
+        by mx.google.com with ESMTPS id a640c23a62f3a-c1255057c0esi226829666b.298.2026.06.29.03.36.15
+        for <pabloreal2019@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 29 Jun 2026 03:36:15 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pruebadkimtfg@aol.com designates 77.238.177.81 as permitted sender) client-ip=77.238.177.81;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@aol.com header.s=a2048 header.b=G+3EEYl0;
+       spf=pass (google.com: domain of pruebadkimtfg@aol.com designates 77.238.177.81 as permitted sender) smtp.mailfrom=pruebadkimtfg@aol.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=aol.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aol.com; s=a2048; t=1782729374; bh=dylKCsQphM2JZYQahfID0kcsAhs/OrS6Ry6Wni16HYk=; h=Date:From:To:References:Subject:From:Subject:Reply-To; b=G+3EEYl0Sq/sGOt3eABf1D8nlRpA29HROFaMURlYFPSTle2PqEUC6wtnHJqbEQKNqToxbOhwJDEjrPsZWI3CIKBypPmRYNlPI5WhIusPwPGFJfUuBAMCyJtvUD8X2Qh02D1v46L1eOKFpBDySF9N6yFZkkHsNbOWfn6+AaTsGotNd0IvUUmnsy4VJCl33rlVMCYPx9lWkrJ8VuR3F0ExUEko/pclT/CRaAmeeMi+u+hoOnAaKRMAy2hFgsYjOf3wBk8RBfH6BIhgt8bE4VMRQe7+Vnx6R1l0zQ1V9G0RhS4IqIMOHy3pz76Yrfg6zJsmZH8y+4yIiLSYDQEmZ2KrRw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1782729374; bh=KP3pEb8tICN608Nuzlqa2cr90siCgXE5Dp4LjO0HbIB=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=mM19b2eSW+BbHVSMGoIrF9sTHINd/+4FKaFGBBMqeuIIV5gpACF+H177TRLAvqxM9ZUk95olm4kQkMQkLrOQn5rPV18bgQ+AmONmnt5MCdCQdCcbl2YFNsy9RK8BcZz1XolwrWC1UCQqiDImsnojECDMO/5lld927JcN6gkJfu8fHD1J62YkqIlWkyciWWuujlrHoJ4Zfx1QOvP1osiQBghfVBZ0Hmy5kbzFHVELSxcmJ0mrbNRJskSXd2m3rFvO8qxTRsmehiPJXWR3AccTZrd+W5FaS204WYU9KIBb1mJbZNEJlus9IlZQL8PQO9OxmbQdSql0oD5NmW0wZzFvRw==
+X-YMail-OSG: uEPsl4IVM1mFgXdcg07e9kd0cswD0hE7CIkUVNXUw0Kngjdac4CSQdbD7PM3a39
+ GZUoS304.X6JmQ6tF7OE6LKe5dAuKSGtDaynnvqw09DoiNH3fg0ACrPIzoR5twfAJgJdqMc0omy6
+ mKTIddNplQP1xVnlPPlJGlRQr9Ogvx9KHS1gx4ISS_8_StCNDeFB.FHGWYXKV.NtmojdMmMYiaN.
+ iqEJ.RCqksSRzyaDogHL1mQLDcPL2._PTSkBPvSK_8kCl43xJba5D6T9ENZUCpkoVpM1tOKgw4DU
+ oKv5XEaqbLrBx5rtW8DX.VlR6Q_zMAuQjtg5nx76wEvYBrsQFThdP6aQaI1KqUNSTamZaefcx5qi
+ _p.TsJ.e0tNmePLCUpTTx6NCFSOKAw9pbFBZnD7h45o0kB.UWUMAIP3E3Uq_gC77ybaQf6kO9h4u
+ kYHY7CLTx48ZbFq6OllM.xJvS06dJ4YthGAVp4WOVgYbBub.GFls4MlY0KVJaZNck5bJw2opXfPf
+ SIj2lyTILCKjUsrjNORCkI8jFF.bEfeezGBIBtR7S7dKzBeH616CTDwSboFfm9Ot3p4A5Lz3JuZ2
+ nHNL4dKFBRwbXDxEgr.IYgA4N8KCBvmKPCPqOlXcTM273Z..6mSxtOheZYDZ2m1WMU2oU24wvaw7
+ iFcg.d7RqeeOhsn1dEGEu2jp3WnSNgnMQxzgKXz0wQ_zQ.Pn9rSjzB1WxejSEbp3zy4KeBGdNAFz
+ CWd05AowhwaPD8SNf_b26MOL7.bYNnbiXxO9nfBTvlRj5f66aNZcVlpy5iymEaSsgWV21aG0lCsO
+ HL.a7MVvtE9BWMaBrJJ2s3eB7EkzXzeB1zpAKABWO7wKxPQb36uBtkrnmCAbTVVQ9j0iHSj1hjd2
+ irMPfPDW5bnY4ZBGsHvYc8goR91Cn1cOZbrgapFNeeSQ6agUeZIG81RLsIdymHSj6nh64D5tT_k8
+ LqDX3gM28bpQArPRF4JHBTkg2K1lx0g6.Xj5sUedG1CzfnBKCtCqzmbsb3ZszjNypBplpfYRb1s5
+ y_sgbdzNkbT14Fr0tjHt1RpsE1KInLFNft0i3eI8iqojZS2O9SOuXWpPp4Vp9jPicYEIrYsmT9sb
+ VblKSkuY_eV9lMIuYj_RMN1_Yen7YmhUkV0jrIyDGUlQYolhMu9wz6IvEDOMOv02tDNrOjASGjyD
+ JtMA00dxhdatnOB3P2xJRVxv7OGy1gT7mfXEcbvyjTFxcpYD5qwzHLHrOCmrmh_gzZqD0z40VBFO
+ _kt.D9rbt40awuq0Vpn7Nx2txspn7B0Dt7CgGIeYxfTrnEEFl7iHap_2FvZem_7PgWBbxJbgtNuW
+ OhR5txfr5HDUJepLH_r8fVYHXe67.bGOiMITrS.oAsriUyT0t2OSlBxVuvCfG37Ooi5gzUm9C4Io
+ g0dUII92mRODmo8tQ.4U1eu_qmZJ03gc9vb_GBZjuWyB.t.5r77xGJ_j_G_jZrXn1L2DS0Kvl_rj
+ VSxfRCXOk4n2tvYbxKDxTXxSlmTap.R41_i7T6SP_o31dvHofD_SyJm3u_5SYnd1Fk1eRelta0oV
+ nkxk7gXo7toNw6KhEHngYEBz7e1zFo05SzrhU1z99eG5HxyEYu9Sjmt4FHqkGEFYwYTLv0gjvF6H
+ 9A9qbS6A835Ew5Ifmv8IB7zAvOjt8DmGjCXknACRsG0_7sbxl83r70abUVBkL5RZH_5sX1QyRUTJ
+ Y6L5fFp4EovrqNN._PyyORg4ccuxxYtBSEJjv2Eq0g5rHYhMtRsQzXtmL3rXJCvR44Qus_i3w1th
+ P3ziYRuUy1QaaW72bMDTZOhfqc27abMAukedf8vxVo3WDQQPAe1GIgOxADp4l0oKpt8ZnFdp9Sb6
+ cQLkccoxyUklWhUzSWd5ciGJnhCYF9rDPVTKi7y4GqEBhNCQKAtqn.ozpkqQfifc1UKrOMWGNOoq
+ PKrzlEhcZSEm6EJEoaWaj6pYec6n0zP0a9KLrJ_rg6HWz6Hs3mh19Cgm6C1n7Yn3sdp8WJtS8RWd
+ .8LBeRqBExPb2lZNObDFL9BDRTlAR1aZrQE.a6KQ6B0zFdsauN9HVpjdeTBtqGua9bWQwSPGBLZs
+ OUjARRLMS.jLLGm69CtqugB2t5yn86pqFtOTclA--
+X-Sonic-MF: <pruebadkimtfg@aol.com>
+X-Sonic-ID: e57b594c-fac0-451d-aab1-017995af456d
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.ir2.yahoo.com with HTTP; Mon, 29 Jun 2026 10:36:14 +0000
+Date: Mon, 29 Jun 2026 10:36:12 +0000 (UTC)
+From: PruebaDKIM Testing <pruebadkimtfg@aol.com>
+To: "pabloreal2019@gmail.com" <pabloreal2019@gmail.com>
+Message-ID: <1505703750.4687185.1782729372207@mail.yahoo.com>
+References: <1505703750.4687185.1782729372207.ref@mail.yahoo.com>
+Subject: Prueba DKIM
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_4687184_1945628762.1782729372207"
+X-Mailer: WebService/1.1.26016 AolMailNorrin
+Content-Length: 492
+
+------=_Part_4687184_1945628762.1782729372207
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Hola
+------=_Part_4687184_1945628762.1782729372207
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<html><head></head><body><div class="yahoo-style-wrap" style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-size:16px;"><div dir="ltr" data-setdir="false">Hola</div></div></body></html>
+------=_Part_4687184_1945628762.1782729372207--

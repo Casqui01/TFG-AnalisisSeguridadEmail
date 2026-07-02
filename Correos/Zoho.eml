@@ -1,0 +1,91 @@
+Delivered-To: pruebadkimtfg@gmail.com
+Received: by 2002:a05:7022:ba9:b0:137:f4b8:f5eb with SMTP id cy41csp1427942dlb;
+        Mon, 15 Jun 2026 11:15:57 -0700 (PDT)
+X-Received: by 2002:a05:6402:13c3:b0:691:6fca:c1af with SMTP id 4fb4d7f45d1cf-6950875c941mr103592a12.25.1781547356838;
+        Mon, 15 Jun 2026 11:15:56 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1781547356; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=ajew6T3I8IvVCqN29ojsAuAIzcUaBr/EIiHGHZa/NmGwlVohTx+YBnZVHUjYTgxD2/
+         floeiuAQR9ErWQtKlYgpEOaj6KmWyxPfMRrMMPgBdICraZGCmqgGypJniRYQbUIcoZfe
+         7vtpIt+jYFa2SeUVhwZS6jgZonlOM8iiGNcC8G8pIfiSNQs9WCEk9KJ8LkQ+1VVne/v6
+         QVDwo3kvZ3+oati77/3uA8nVWsXDlIopnmtMTtMK2ymg360RSruQRHPF490N2xPBk15Z
+         4r4ZrqKAwyX+9acmBpmdHRGqe6AChFXTvfTVJMKThuCuoT23TVHTAQQOM+EJnZQtWnJR
+         Gk3w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=user-agent:importance:mime-version:subject:message-id:to:from:date
+         :dkim-signature;
+        bh=7wDxpblxa0ygiJtUiPqwd30Ddmy2psem1ac/e3KmmFg=;
+        fh=pTQ2kL+1krvuyPE2TjSiCxHcdwDVTI4L4hccsojbios=;
+        b=jfY/SGooVfkVtyoNO0x6jv9bnw9pvDcxMw6/QG685j8PDKus9jkxDDiKbZOqStleBN
+         pPIMtJU8Ii8B+YWoGi5ai7lIdBFLhzNufUOi/Zot/EAX6pFkhWTni7gGKkcOi8JBc/ei
+         Kpx4nxA43AJt5x+mJCjMIIoh1x0JYIHvhtdWLRh1ZNk/uGhrQi+zLzboRBaP5H2PxXS8
+         ygc+Ksqu99Och/89DI41NjRLXV9fg9COaSVntzdeLzebcEYXQvFNUFj6jqnSEACAUP7r
+         K8ku+7mtmpdwvXQRXGvSNjwArT6KKPjLzQQhSmmuPMOrX9lnd4UwT6GVC89sawX7k/5u
+         k0hQ==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@zohomail.eu header.s=zoho header.b=WQ6o0v0G;
+       arc=pass (i=1 spf=pass spfdomain=zohomail.eu dkim=pass dkdomain=zohomail.eu dmarc=pass fromdomain=zohomail.eu>);
+       spf=pass (google.com: domain of pruebadkimtfg@zohomail.eu designates 136.143.169.95 as permitted sender) smtp.mailfrom=pruebadkimtfg@zohomail.eu;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=zohomail.eu
+Return-Path: <pruebadkimtfg@zohomail.eu>
+Received: from sender-pp-o95.zoho.eu (sender-pp-o95.zoho.eu. [136.143.169.95])
+        by mx.google.com with ESMTPS id 4fb4d7f45d1cf-693794cc47bsi5990852a12.226.2026.06.15.11.15.56
+        for <pruebadkimtfg@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 15 Jun 2026 11:15:56 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pruebadkimtfg@zohomail.eu designates 136.143.169.95 as permitted sender) client-ip=136.143.169.95;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@zohomail.eu header.s=zoho header.b=WQ6o0v0G;
+       arc=pass (i=1 spf=pass spfdomain=zohomail.eu dkim=pass dkdomain=zohomail.eu dmarc=pass fromdomain=zohomail.eu>);
+       spf=pass (google.com: domain of pruebadkimtfg@zohomail.eu designates 136.143.169.95 as permitted sender) smtp.mailfrom=pruebadkimtfg@zohomail.eu;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=zohomail.eu
+ARC-Seal: i=1; a=rsa-sha256; t=1781547355; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=M4yNtfLAzykQYiF6sRK3vVr82szV1E7v7+WpOnjC22IQ6S51heKBRggD1x3aqjQ3ULh/GXujViNzv3Q6lbOE0iG8LewoI4Rf8gWNAUw7bSodE817/D6JqzhqvsJ4ezivnXj96bYrb7tgl/J41Pf3ZYuKBM18s7JblA5Ky64etRw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1781547355; h=Content-Type:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
+	bh=7wDxpblxa0ygiJtUiPqwd30Ddmy2psem1ac/e3KmmFg=; 
+	b=XCorhx343UnkuwfuToGh+N7Nr+xETWd78G+KbmAsvxiJLpFCMHKno+yBwrAMJMQRcMvBE/k4hjjEKMmOMrzUUrMcWRqAYac6cahLNdHBm7XSUVyzx8O2jxzlnqxKq1lYSwoWnF2S4qRlUyht6hHIOTuDb/r21q7G3HG1OcLVY28=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=zohomail.eu;
+	spf=pass  smtp.mailfrom=pruebadkimtfg@zohomail.eu;
+	dmarc=pass header.from=<pruebadkimtfg@zohomail.eu>
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1781547355;
+	s=zoho; d=zohomail.eu; i=pruebadkimtfg@zohomail.eu;
+	h=Date:Date:From:From:To:To:Message-Id:Message-Id:Subject:Subject:MIME-Version:Content-Type:Reply-To:Cc;
+	bh=7wDxpblxa0ygiJtUiPqwd30Ddmy2psem1ac/e3KmmFg=;
+	b=WQ6o0v0G/aYL41lXyvjgK8/fuZDOyRKva0hUoP63Bce5H8MSEwYqY2s0U/BJDaMr
+	MnpIBvtGFuYd5PAY2bVDHsraUuK5Vj5Xjwy46cu9kWckMBeoFBFlVRKNCfBhi9k/D8F
+	N1JU0hf6xfgrWkVjpSmorGnopaC+wG04C/N80uQs=
+Received: from mail.zoho.com by mx.zoho.eu
+	with SMTP id 178154735513358.77711073019361; Mon, 15 Jun 2026 20:15:55 +0200 (CEST)
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 178154735346245.767917879599395; Mon, 15 Jun 2026 20:15:53 +0200 (CEST)
+Received: from  [90.169.53.27] by mail.zoho.eu
+	with HTTP;Mon, 15 Jun 2026 20:15:53 +0200 (CEST)
+Date: Mon, 15 Jun 2026 20:15:53 +0200
+From: PruebaDKIM Testing <pruebadkimtfg@zohomail.eu>
+To: "pruebadkimtfg" <pruebadkimtfg@gmail.com>
+Message-Id: <19ecc7f4542.c7b84491862697.5124970284107863148@zohomail.eu>
+Subject: Prueba DKIM
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_5804876_1253349231.1781547353410"
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
+
+------=_Part_5804876_1253349231.1781547353410
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Hola
+------=_Part_5804876_1253349231.1781547353410
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><html><head><meta content="text/html;charset=UTF-8" http-equiv="Content-Type"></head><body ><div style="font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 10pt;">Hola</div><br></body></html>
+------=_Part_5804876_1253349231.1781547353410--
+
+

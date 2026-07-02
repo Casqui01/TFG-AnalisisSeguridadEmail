@@ -1,0 +1,22 @@
+{
+  "selectores": [
+    "default",
+    "google",
+    "googlemail",
+    "selector1",
+    "selector2",
+    "selector3",
+    "protonmail",
+    "ymaildom",
+    "ysmtpdom",
+    "yahoo",
+    "mail",
+    "apple",
+    "icloud",
+    "sig1",
+    "sig2",
+    "zoho",
+    "zmail",
+    "zm"
+  ]
+}
