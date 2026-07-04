@@ -501,13 +501,19 @@ class AppGUI(ctk.CTk):
             self.add_colored_result(f"\nError general: {str(e)}\n", "error")
     
     def add_result_text(self, text, tag="normal"):
-        """Añadir texto a la caja de resultados con color (thread-safe)"""
+        """Añadir texto a la caja de resultados de forma segura desde cualquier hilo."""
+        if threading.current_thread() is threading.main_thread():
+            self._append_result_text(text, tag)
+        else:
+            self.after(0, self._append_result_text, text, tag)
+
+    def _append_result_text(self, text, tag="normal"):
+        """Insertar texto en la caja de resultados desde el hilo principal."""
         self.text_resultados.config(state="normal")
         self.text_resultados.insert("end", text, tag)
         self.text_resultados.see("end")
         self.text_resultados.config(state="disabled")
-        self.update()
-    
+
     def add_colored_result(self, text, color_type="normal"):
         """Añadir texto coloreado a la caja de resultados"""
         self.add_result_text(text, tag=color_type)
