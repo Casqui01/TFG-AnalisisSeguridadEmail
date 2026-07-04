@@ -63,13 +63,56 @@ pip install dnspython colorama reportlab
 
 ## 4. Cómo ejecutar la aplicación
 
-Desde la carpeta raíz del proyecto, ejecuta:
+El proyecto se puede ejecutar de dos formas distintas desde la carpeta raíz:
+
+### Opción A: Interfaz gráfica (GUI)
 
 ```bash
-python AnalisisSeguridad.py
+python main_gui.py
+```
+
+### Opción B: Versión por terminal
+
+```bash
+python main_terminal.py
 ```
 
 ## 5. Menú principal
+
+### En la versión por GUI
+
+Al abrir la aplicación se mostrará una ventana principal con tres botones:
+
+1. Análisis completo
+2. Gestión de selectores DKIM
+3. Salir
+
+#### Opción 1: Análisis completo
+
+Al pulsar esta opción aparecerá una pantalla donde podrás:
+
+- Introducir el dominio a analizar.
+- Elegir el modo DKIM entre:
+  - Exhaustivo
+  - Selectivo
+  - Desde .eml
+- Iniciar el análisis con el botón correspondiente.
+
+Durante la ejecución, la aplicación mostrará los resultados en tiempo real en la ventana de texto. Al finalizar, podrás exportar los resultados en PDF, CSV o en ambos formatos.
+
+#### Opción 2: Gestión de selectores DKIM
+
+Esta opción abre una pantalla para administrar los selectores DKIM. Desde ahí puedes:
+
+- Añadir un nuevo selector.
+- Eliminar un selector existente.
+- Ver la lista actual de selectores registrados.
+
+#### Opción 3: Salir
+
+Cierra la ventana de la aplicación.
+
+### En la versión por terminal
 
 Al iniciar la aplicación aparecerá un menú con estas opciones:
 
@@ -132,13 +175,11 @@ Los resultados del análisis se pueden guardar en las siguientes ubicaciones:
 
 ## 8. Ejemplo de uso rápido
 
-1. Ejecuta la aplicación con:
+1. Elige cómo quieres usar la herramienta:
+   - GUI: `python main_gui.py`
+   - Terminal: `python main_terminal.py`
 
-```bash
-python AnalisisSeguridad.py
-```
-
-2. Selecciona la opción 1.
+2. Si eliges la versión por terminal, selecciona la opción 1.
 3. Introduce un dominio, por ejemplo:
 
 ```text
