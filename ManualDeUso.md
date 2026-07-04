@@ -14,6 +14,7 @@ Antes de ejecutar la aplicación, asegúrate de tener lo siguiente:
 
 La aplicación requiere estas librerías de Python:
 
+- customtkinter
 - dnspython
 - colorama
 - reportlab
@@ -26,7 +27,7 @@ Estas dependencias pueden instalarse directamente en tu entorno Python o dentro 
 2. Instala las dependencias necesarias:
 
 ```bash
-pip install dnspython colorama reportlab
+pip install customtkinter dnspython colorama reportlab
 ```
 
 3. Verifica que las dependencias se puedan importar correctamente.
@@ -58,7 +59,7 @@ En Windows CMD:
 3. Instala las dependencias dentro del entorno virtual:
 
 ```bash
-pip install dnspython colorama reportlab
+pip install customtkinter dnspython colorama reportlab
 ```
 
 ## 4. Cómo ejecutar la aplicación
